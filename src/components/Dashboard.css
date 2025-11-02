@@ -1,0 +1,127 @@
+.dashboard {
+  position: relative;
+  min-height: 100vh;
+  /* ensure content sits above bg layer */
+}
+
+.dashboard-bg {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: 0;
+  pointer-events: none; /* allow clicks through to UI */
+  filter: none; /* keep image as-is; opacity is handled inline/style */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* content above the background */
+.dashboard-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* keep cards translucent so background shows through slightly if desired */
+.fav-card {
+  background: rgba(255,255,255,0.92);
+}
+
+/* Favorites section */
+.favorites-section {
+  max-width: 1200px;
+  margin: 20px auto 60px; /* sits below nav / search area */
+  padding: 0 16px;
+}
+
+.favorites-title {
+  font-size: 24px;
+  margin: 8px 0 18px;
+  text-align: left;
+}
+
+/* 3x3 responsive grid */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* responsive breakpoints */
+@media (max-width: 1000px) {
+  .favorites-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .favorites-grid { grid-template-columns: 1fr; }
+}
+
+/* card */
+.fav-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 8px 18px rgba(18,28,38,0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.fav-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(18,28,38,0.08);
+}
+
+.card-header .card-title {
+  color: #114b66;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  color: #2b3a42;
+  font-size: 14px;
+}
+
+.card-temp {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f5466;
+}
+
+.card-desc {
+  color: #55676f;
+  font-size: 13px;
+}
+
+.card-meta {
+  color: #6b7a80;
+  font-size: 13px;
+}
+
+/* Empty state */
+.no-favs {
+  grid-column: 1 / -1;
+  color: #5a6b74;
+  padding: 20px;
+  background: rgba(10,10,10,0.02);
+  border-radius: 8px;
+}
+
+.home-btn{
+  background: transparent;
+    border: none;
+    color: rgba(50, 48, 48, 0.9);
+    margin-left: 8px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    margin-top: 20px;
+    margin-left: 20px;
+
+}

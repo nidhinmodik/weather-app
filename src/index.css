@@ -1,0 +1,18 @@
+html, body, #root {
+    height: 100%;
+}
+body {
+    background-image: url('/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* optional: fallback color and ensure text contrast */
+    background-color: #f6f7fb;
+    color: #0b2b2f;
+}
+/* If you need a translucent panel for readability */
+.app-panel {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(4px);
+}

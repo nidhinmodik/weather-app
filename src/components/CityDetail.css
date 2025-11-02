@@ -1,0 +1,124 @@
+/* ...existing code... */
+.city-detail-shell{
+  padding:20px;
+  font-family: Inter, system-ui, Arial;
+  color:#1f2937;
+  max-width:1200px;
+  margin:0 auto;
+  background:linear-gradient(90deg, #8c8f95ff, #252526ff);
+}
+
+/* hero */
+.hero-banner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  background:linear-gradient(90deg, #e9eefb, #f6f7ff);
+  border-radius:14px;
+  padding:20px;
+  box-shadow: 0 6px 18px rgba(21,32,66,0.06);
+}
+
+/* cards row - responsive grid */
+.cards-row{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:16px;
+  margin-top:18px;
+  align-items:start;
+}
+
+/* compact cards adapt */
+.card{
+  background:linear-gradient(90deg, #e9eefb, #f6f7ff);
+  border-radius:12px;
+  padding:14px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.04);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.card.compact{ max-width:100%; }
+
+/* chart card grows */
+.card.chart-card{ display:flex; flex-direction:column; gap:12px; margin-top:10px; margin-bottom:10px; }
+
+/* chart area uses css height so the Recharts container can fill it */
+.chart-area{ height: clamp(220px, 28vw, 360px); width:100%; }
+
+/* week strip: responsive row with scroll on small screens */
+.week-strip{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  align-items:stretch;
+  width:100%;
+  overflow:auto;
+  padding-bottom:4px;
+}
+.week-item{
+  flex:1 0 72px;
+  min-width:72px;
+  text-align:center;
+  font-size:12px;
+  color:#556b86;
+  background:rgba(66,87,111,0.03);
+  padding:8px;
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+/* extras row */
+.extras-row{ display:flex; flex-direction:column; gap:16px; margin-top:16px; }
+.left-extras{ width:75%; }
+.right-extras{ width:75%; }
+
+/* details grid responsive */
+.details-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:8px; margin-bottom:10px; }
+
+/* spacing & text */
+.card-row{ display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.label{ font-size:12px; color:#6b7a90; }
+.value{ font-size:18px; font-weight:700; color:#213b6b; }
+
+/* loading */
+.cd-loading{ padding:40px; text-align:center; color:#546678 }
+
+/* Large screens layout */
+@media (min-width: 1100px){
+  .cards-row{
+    grid-template-columns: 260px 1fr 260px;
+  }
+  .extras-row{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:16px;
+  }
+  .right-extras{ width:100%; }
+}
+
+/* Medium screens */
+@media (min-width:700px) and (max-width:1099px){
+  .cards-row{
+    grid-template-columns: 1fr 1fr;
+  }
+  .cards-row > .chart-card{
+    grid-column: span 2;
+  }
+}
+
+/* Small screens stacked */
+@media (max-width:699px){
+  .hero-banner{ flex-direction:column; align-items:flex-start; }
+  .week-item{ min-width:86px; }
+  .chart-area{ height:260px; }
+  .details-grid{ grid-template-columns: 1fr; }
+}
+
+/* small visual tweak for better spacing inside chart-card */
+.card.chart-card .chart-title{ margin-bottom:6px; }
+
+/* ...existing code... */

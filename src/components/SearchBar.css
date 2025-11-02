@@ -1,0 +1,132 @@
+/* Hero wrapper */
+.hero-search {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 36px 16px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.hero-title {
+    color: #0a0a0aff;
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    text-color: #29292aff;
+}
+
+/* Search bar */
+.searchbar {
+    position: relative;
+    z-index: 0; /* baseline */
+    width: min(720px, 92%);
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    border-radius: 999px;
+    padding: 12px 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+/* icons */
+.searchbar .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.9);
+    margin-right: 8px;
+}
+
+.action-icon {
+    background: transparent;
+    border: none;
+    color: rgba(50, 48, 48, 0.9);
+    margin-left: 8px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+}
+.action-icon:hover { background: rgba(255,255,255,0.06); }
+
+/* input */
+.searchbar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #222121ff;
+    font-size: 16px;
+    padding: 6px 8px;
+    min-width: 120px;
+}
+
+/* suggestions dropdown */
+.suggests {
+    position: absolute;
+    z-index: 9999; /* keep above other UI controls */
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px); /* small gap below input */
+    max-height: 320px;
+    overflow: auto;
+    background: rgba(10,10,10,0.85);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    padding: 6px;
+    display: none;
+}
+
+/* show suggests only when there are items */
+.searchbar:focus-within .suggests { display: block; }
+
+/* suggestion items */
+.sugg-item {
+    padding: 10px 12px;
+    color: #f5f5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.sugg-item + .sugg-item { margin-top: 6px; }
+
+.sugg-item.highlight,
+.sugg-item:hover {
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+/* ensure the search container creates a positioning context */
+.searchbar {
+    position: relative;
+    z-index: 0; /* baseline */
+}
+
+/* suggestion dropdown floats over page content and input */
+.suggests {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px); /* small gap below input */
+    max-height: 320px;
+    overflow: auto;
+    z-index: 9999; /* keep above other UI controls */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* ensure action buttons (toggle / location) don't sit above the suggestions */
+.searchbar .action-icon,
+.searchbar .unit-toggle {
+    position: relative;
+    z-index: 1; /* lower than .suggests */
+}
+
+/* optional: ensure suggestion items remain clickable on mobile */
+.sugg-item {
+    -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+    touch-action: manipulation;
+}
